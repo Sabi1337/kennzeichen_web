@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .gradient-sage-hero {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(200, 215, 202, 0.16), transparent 20%),
+      radial-gradient(circle at 84% 16%, rgba(255, 255, 255, 0.06), transparent 18%),
+      radial-gradient(circle at 88% 42%, rgba(170, 188, 173, 0.22), transparent 28%),
+      linear-gradient(118deg, #152019 0%, #1f2c23 24%, #35473b 56%, #5d7364 80%, #a7b5aa 100%);
+  }
+  .gradient-sage-cta {
+    background:
+      radial-gradient(circle at 15% 22%, rgba(195, 213, 198, 0.14), transparent 22%),
+      radial-gradient(circle at 90% 12%, rgba(255, 255, 255, 0.07), transparent 16%),
+      linear-gradient(135deg, #1a2820 0%, #2c3d31 34%, #4a6050 66%, #8a9f8d 100%);
+  }
+  .gradient-sage-panel {
+    background:
+      radial-gradient(circle at top right, rgba(186, 204, 190, 0.16), transparent 38%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 247, 244, 0.95) 100%);
+  }
+  .gradient-sage-card {
+    background:
+      radial-gradient(circle at top left, rgba(192, 208, 195, 0.14), transparent 34%),
+      linear-gradient(180deg, #ffffff 0%, #f5f7f4 100%);
+  }
+  .gradient-sage-soft {
+    background:
+      radial-gradient(circle at top right, rgba(192, 209, 195, 0.16), transparent 28%),
+      linear-gradient(180deg, #fafbf9 0%, #f0f4ef 100%);
+  }
+  .gradient-sage-btn {
+    background: linear-gradient(135deg, #b4c4b4 0%, #8ea48f 45%, #5b705d 100%);
+  }
+  .gradient-sage-btn:hover {
+    background: linear-gradient(135deg, #becdbd 0%, #98ad99 45%, #667a68 100%);
+  }
+}

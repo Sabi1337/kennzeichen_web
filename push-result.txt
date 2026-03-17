@@ -1,0 +1,8 @@
+ 
+=== Schritt 1: Git Init === 
+Initialized empty Git repository in D:/Github/Kennzeichen-Website/.git/
+Repository erstellt. 
+ 
+=== Schritt 2: Remote === 
+ 
+=== Schritt 3: Add + Commit === 
