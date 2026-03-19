@@ -8,8 +8,6 @@ export default function HowItWorks() {
     { title: t('step2Title'), desc: t('step2Desc') },
     { title: t('step3Title'), desc: t('step3Desc') },
     { title: t('step4Title'), desc: t('step4Desc') },
-    { title: t('step5Title'), desc: t('step5Desc') },
-    { title: t('step6Title'), desc: t('step6Desc') },
   ];
 
   return (

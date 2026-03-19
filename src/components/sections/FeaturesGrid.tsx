@@ -23,6 +23,10 @@ const featureIcons: Record<string, React.ReactNode> = {
   9: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>,
   // 10 EU-Kennzeichen – Platte mit EU-Feld (Kreis) + Zeilen für Länderkürzel
   10: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><rect x="2" y="6" width="20" height="12" rx="1" /><circle cx="7" cy="12" r="2.5" /><path d="M12 9h8M12 12h5M12 15h8" /></svg>,
+  // 11 Tarife, Rabatte & Berechtigungen – Ticket mit Prozent-Zeichen
+  11: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M2 9a3 3 0 0 1 0 6v4a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-4a3 3 0 0 1 0-6V5a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v4z" /><circle cx="9.5" cy="9.5" r="1.5" /><circle cx="14.5" cy="14.5" r="1.5" /><path d="M9 15.5l6-7" /></svg>,
+  // 12 Business Intelligence & Reporting – Balkendiagramm mit Trendlinie
+  12: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M3 3v18h18" /><rect x="7" y="13" width="3" height="5" rx="0.5" /><rect x="12" y="9" width="3" height="9" rx="0.5" /><rect x="17" y="5" width="3" height="13" rx="0.5" /><path d="M7 10l5-4 4 2 4-4" /></svg>,
 };
 
 type FeatureLayout = 'hero' | 'wide' | 'default';
@@ -34,6 +38,8 @@ const features: { key: string; icon: string; layout: FeatureLayout }[] = [
   { key: 'tailgating', icon: '4', layout: 'default' },
   { key: 'gdpr', icon: '5', layout: 'default' },
   { key: 'edge', icon: '6', layout: 'default' },
+  { key: 'tarifManagement', icon: '11', layout: 'default' },
+  { key: 'reporting', icon: '12', layout: 'default' },
   { key: 'dashboard', icon: '7', layout: 'default' },
   { key: 'api', icon: '8', layout: 'default' },
   { key: 'docker', icon: '9', layout: 'wide' },
