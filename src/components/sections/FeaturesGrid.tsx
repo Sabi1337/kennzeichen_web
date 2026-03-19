@@ -3,47 +3,31 @@ import { useTranslations } from 'next-intl';
 
 const iconClass = 'h-6 w-6 shrink-0';
 const featureIcons: Record<string, React.ReactNode> = {
-  // 1 Schrankenloser Betrieb – offene Durchfahrt (Pfeil durch Öffnung)
-  1: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M7 5v14M17 5v14" /><path d="M10 12h6M14 10l2 2-2 2" /></svg>,
-  // 2 Kamera + Radar – Linse + Sensorwellen
-  2: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><circle cx="12" cy="10" r="3.5" /><path d="M12 14v3M9 17h6" /><path d="M2 12h2M20 12h2M12 2v2M12 20v2" /><path d="M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4" /></svg>,
-  // 3 Echtzeit-Kennzeichenerkennung – Kennzeichen-Platte mit Zeichen
-  3: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><rect x="2" y="6" width="20" height="12" rx="1.5" /><path d="M5 10h2M8 10h2M11 10h1M14 10h2M17 10h1" /><path d="M5 14h3M10 14h2M14 14h3" /></svg>,
-  // 4 Tailgating – zwei Fahrzeuge dicht hintereinander
-  4: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><rect x="2" y="8" width="8" height="8" rx="1" /><rect x="14" y="8" width="8" height="8" rx="1" /><path d="M10 12h4" /><path d="M6 12v-1M18 12v-1" /></svg>,
-  // 5 DSGVO – Schild / Datenschutz
-  5: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M12 2L4 6v6c0 5.55 3.58 10.74 8 12 4.42-1.26 8-6.45 8-12V6l-8-4z" /><path d="M9 12l2 2 4-4" /></svg>,
-  // 6 Edge Computing – kompaktes Gerät / Node
-  6: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><rect x="5" y="4" width="14" height="16" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /><circle cx="12" cy="20" r="1" /></svg>,
-  // 7 Live-Dashboard – Bildschirm mit Metriken
-  7: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M2 10h20" /><path d="M6 14v3M10 13v4M14 12v5M18 14v3" /></svg>,
-  // 8 REST-API – Verbindung / Plug
-  8: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M8 9l3-3 3 3" /><path d="M11 21V9" /><path d="M4 15l2 2 2-2" /><path d="M20 15l-2 2-2-2" /><path d="M14 15h-4" /></svg>,
-  // 9 Docker – Container-Layers
-  9: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>,
-  // 10 EU-Kennzeichen – Platte mit EU-Feld (Kreis) + Zeilen für Länderkürzel
-  10: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><rect x="2" y="6" width="20" height="12" rx="1" /><circle cx="7" cy="12" r="2.5" /><path d="M12 9h8M12 12h5M12 15h8" /></svg>,
-  // 11 Tarife, Rabatte & Berechtigungen – Ticket mit Prozent-Zeichen
-  11: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M2 9a3 3 0 0 1 0 6v4a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-4a3 3 0 0 1 0-6V5a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v4z" /><circle cx="9.5" cy="9.5" r="1.5" /><circle cx="14.5" cy="14.5" r="1.5" /><path d="M9 15.5l6-7" /></svg>,
-  // 12 Business Intelligence & Reporting – Balkendiagramm mit Trendlinie
-  12: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M3 3v18h18" /><rect x="7" y="13" width="3" height="5" rx="0.5" /><rect x="12" y="9" width="3" height="9" rx="0.5" /><rect x="17" y="5" width="3" height="13" rx="0.5" /><path d="M7 10l5-4 4 2 4-4" /></svg>,
+  barrierFree: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M7 5v14M17 5v14" /><path d="M10 12h6M14 10l2 2-2 2" /></svg>,
+  selfService: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 10h20" /><path d="M6 15h4M14 15h4" /><circle cx="18" cy="7" r="1.5" /></svg>,
+  plateRecognition: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><rect x="2" y="6" width="20" height="12" rx="1.5" /><path d="M5 10h2M8 10h2M11 10h1M14 10h2M17 10h1" /><path d="M5 14h3M10 14h2M14 14h3" /></svg>,
+  tarifManagement: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M2 9a3 3 0 0 1 0 6v4a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-4a3 3 0 0 1 0-6V5a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v4z" /><circle cx="9.5" cy="9.5" r="1.5" /><circle cx="14.5" cy="14.5" r="1.5" /><path d="M9 15.5l6-7" /></svg>,
+  reporting: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M3 3v18h18" /><rect x="7" y="13" width="3" height="5" rx="0.5" /><rect x="12" y="9" width="3" height="9" rx="0.5" /><rect x="17" y="5" width="3" height="13" rx="0.5" /><path d="M7 10l5-4 4 2 4-4" /></svg>,
+  revenueProtection: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M12 2L4 6v6c0 5.55 3.58 10.74 8 12 4.42-1.26 8-6.45 8-12V6l-8-4z" /><path d="M9 12h6M12 9v6" /></svg>,
+  gdpr: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M12 2L4 6v6c0 5.55 3.58 10.74 8 12 4.42-1.26 8-6.45 8-12V6l-8-4z" /><path d="M9 12l2 2 4-4" /></svg>,
+  sustainability: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M17 8c.7-1 1-2.2 1-3.5C18 3 16.5 2 16.5 2S12 3 12 6.5c0 1 .3 2 .8 2.8" /><path d="M7 16c-.7 1-1 2.2-1 3.5 0 1.5 1.5 2.5 1.5 2.5S12 21 12 17.5c0-1-.3-2-.8-2.8" /><path d="M12 6.5v11" /><path d="M8 10c-2 0-4 1-5 3 2 0 4-1 5-3z" /><path d="M16 14c2 0 4-1 5-3-2 0-4 1-5 3z" /></svg>,
+  api: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><path d="M8 9l3-3 3 3" /><path d="M11 21V9" /><path d="M4 15l2 2 2-2" /><path d="M20 15l-2 2-2-2" /><path d="M14 15h-4" /></svg>,
+  euPlates: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={iconClass}><rect x="2" y="6" width="20" height="12" rx="1" /><circle cx="7" cy="12" r="2.5" /><path d="M12 9h8M12 12h5M12 15h8" /></svg>,
 };
 
 type FeatureLayout = 'hero' | 'wide' | 'default';
 
 const features: { key: string; icon: string; layout: FeatureLayout }[] = [
-  { key: 'barrierFree', icon: '1', layout: 'hero' },
-  { key: 'fusion', icon: '2', layout: 'default' },
-  { key: 'plateRecognition', icon: '3', layout: 'default' },
-  { key: 'tailgating', icon: '4', layout: 'default' },
-  { key: 'gdpr', icon: '5', layout: 'default' },
-  { key: 'edge', icon: '6', layout: 'default' },
-  { key: 'tarifManagement', icon: '11', layout: 'default' },
-  { key: 'reporting', icon: '12', layout: 'default' },
-  { key: 'dashboard', icon: '7', layout: 'default' },
-  { key: 'api', icon: '8', layout: 'default' },
-  { key: 'docker', icon: '9', layout: 'wide' },
-  { key: 'euPlates', icon: '10', layout: 'default' },
+  { key: 'barrierFree', icon: 'barrierFree', layout: 'hero' },
+  { key: 'selfService', icon: 'selfService', layout: 'default' },
+  { key: 'plateRecognition', icon: 'plateRecognition', layout: 'default' },
+  { key: 'tarifManagement', icon: 'tarifManagement', layout: 'default' },
+  { key: 'reporting', icon: 'reporting', layout: 'default' },
+  { key: 'revenueProtection', icon: 'revenueProtection', layout: 'default' },
+  { key: 'gdpr', icon: 'gdpr', layout: 'default' },
+  { key: 'sustainability', icon: 'sustainability', layout: 'default' },
+  { key: 'api', icon: 'api', layout: 'wide' },
+  { key: 'euPlates', icon: 'euPlates', layout: 'default' },
 ];
 
 export default function FeaturesGrid() {
